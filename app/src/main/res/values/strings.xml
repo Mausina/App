@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyStuff</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_items">Items</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Screen titles -->
+    <string name="title_items">My items</string>
+    <string name="title_item_detail">Item</string>
+    <string name="title_add_item">Add item</string>
+    <string name="title_edit_item">Edit item</string>
+    <string name="title_camera">Take a photo</string>
+    <string name="title_portfolio">Portfolio</string>
+    <string name="title_settings">Settings</string>
+
+    <!-- Actions -->
+    <string name="action_add_item">Add item</string>
+    <string name="action_back">Back</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_take_photo">Take a photo</string>
+
+    <!-- Temporary texts, replaced when the screens get their real content -->
+    <string name="portfolio_total">Total value of my things</string>
+    <string name="placeholder_form">The item form is added in the next step.</string>
+    <string name="placeholder_camera">The camera preview is added in a later step.</string>
+    <string name="placeholder_settings">Settings are added in a later step.</string>
+</resources>
