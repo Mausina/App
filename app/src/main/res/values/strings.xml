@@ -22,6 +22,9 @@
     <string name="action_edit">Edit</string>
     <string name="action_take_photo">Take a photo</string>
 
+    <!-- Items list -->
+    <string name="items_empty">No items yet. Tap the plus button to add the first thing you own.</string>
+
     <!-- Temporary texts, replaced when the screens get their real content -->
     <string name="portfolio_total">Total value of my things</string>
     <string name="placeholder_form">The item form is added in the next step.</string>
