@@ -21,13 +21,31 @@
     <string name="action_back">Back</string>
     <string name="action_edit">Edit</string>
     <string name="action_take_photo">Take a photo</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Item form -->
+    <string name="label_name">Name</string>
+    <string name="label_category">Category</string>
+    <string name="label_price">Price in EUR</string>
+    <string name="hint_price">For example 899.99</string>
+    <string name="label_purchase_date">Bought on %1$s</string>
+
+    <!-- Item details -->
+    <string name="label_paid">Price paid</string>
+    <string name="label_current_value">Current value</string>
+    <string name="label_bought_on">Bought on</string>
+    <string name="item_not_found">This item is no longer in the database.</string>
+    <string name="delete_dialog_title">Delete this item</string>
+    <string name="delete_dialog_message">The item is removed from the portfolio and cannot be restored.</string>
 
     <!-- Items list -->
     <string name="items_empty">No items yet. Tap the plus button to add the first thing you own.</string>
 
     <!-- Temporary texts, replaced when the screens get their real content -->
     <string name="portfolio_total">Total value of my things</string>
-    <string name="placeholder_form">The item form is added in the next step.</string>
     <string name="placeholder_camera">The camera preview is added in a later step.</string>
     <string name="placeholder_settings">Settings are added in a later step.</string>
 </resources>

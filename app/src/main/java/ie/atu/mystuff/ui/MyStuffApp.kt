@@ -2,7 +2,7 @@ package ie.atu.mystuff.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Icon
@@ -40,7 +40,7 @@ private data class BottomItem(
 )
 
 private val bottomItems = listOf(
-    BottomItem(Routes.ITEMS, R.string.nav_items, Icons.Default.List),
+    BottomItem(Routes.ITEMS, R.string.nav_items, Icons.AutoMirrored.Filled.List),
     BottomItem(Routes.PORTFOLIO, R.string.nav_portfolio, Icons.Default.ShoppingCart),
     BottomItem(Routes.SETTINGS, R.string.nav_settings, Icons.Default.Settings)
 )
@@ -49,11 +49,12 @@ private val bottomItems = listOf(
 fun MyStuffApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    val destinationHierarchy = currentDestination?.hierarchy?.toList() ?: emptyList()
 
     // The bar is shown only on the three main screens
-    val showBottomBar = currentDestination?.hierarchy?.any { destination ->
+    val showBottomBar = destinationHierarchy.any { destination ->
         bottomItems.any { it.route == destination.route }
-    } == true
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -61,7 +62,7 @@ fun MyStuffApp(navController: NavHostController = rememberNavController()) {
             if (showBottomBar) {
                 NavigationBar {
                     bottomItems.forEach { item ->
-                        val selected = currentDestination?.hierarchy?.any { it.route == item.route } == true
+                        val selected = destinationHierarchy.any { it.route == item.route }
                         NavigationBarItem(
                             selected = selected,
                             onClick = { navigateToTab(navController, item.route) },
@@ -97,14 +98,12 @@ fun MyStuffApp(navController: NavHostController = rememberNavController()) {
             ) { entry ->
                 val itemId = entry.arguments?.getLong(Routes.ARG_ITEM_ID) ?: 0L
                 ItemDetailScreen(
-                    itemId = itemId,
                     onBack = { navController.popBackStack() },
                     onEditClick = { navController.navigate(Routes.editItem(itemId)) }
                 )
             }
             composable(Routes.ADD_ITEM) {
                 AddEditItemScreen(
-                    itemId = null,
                     onBack = { navController.popBackStack() },
                     onCameraClick = { navController.navigate(Routes.CAMERA) }
                 )
@@ -112,9 +111,8 @@ fun MyStuffApp(navController: NavHostController = rememberNavController()) {
             composable(
                 route = Routes.EDIT_ITEM,
                 arguments = listOf(navArgument(Routes.ARG_ITEM_ID) { type = NavType.LongType })
-            ) { entry ->
+            ) {
                 AddEditItemScreen(
-                    itemId = entry.arguments?.getLong(Routes.ARG_ITEM_ID),
                     onBack = { navController.popBackStack() },
                     onCameraClick = { navController.navigate(Routes.CAMERA) }
                 )
