@@ -25,6 +25,11 @@
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_ok">OK</string>
+    <string name="action_capture">Capture</string>
+    <string name="action_flash_on">Turn the flash on</string>
+    <string name="action_flash_off">Turn the flash off</string>
+    <string name="action_retake_photo">New photo</string>
+    <string name="action_remove_photo">Remove photo</string>
 
     <!-- Item form -->
     <string name="label_name">Name</string>
@@ -32,6 +37,15 @@
     <string name="label_price">Price in EUR</string>
     <string name="hint_price">For example 899.99</string>
     <string name="label_purchase_date">Bought on %1$s</string>
+
+    <!-- Camera -->
+    <string name="label_photo">Photo of the item</string>
+    <string name="camera_permission_title">The camera is not allowed yet</string>
+    <string name="camera_permission_message">MyStuff needs the camera to take a photo of the thing you are adding. The photo stays on this phone.</string>
+    <string name="camera_permission_refused">The permission was refused. You can still allow the camera in the system settings of the phone.</string>
+    <string name="camera_permission_grant">Allow the camera</string>
+    <string name="camera_start_failed">The camera could not be started on this device.</string>
+    <string name="camera_photo_failed">The photo could not be saved.</string>
 
     <!-- Item details -->
     <string name="label_paid">Price paid</string>
@@ -46,6 +60,5 @@
 
     <!-- Temporary texts, replaced when the screens get their real content -->
     <string name="portfolio_total">Total value of my things</string>
-    <string name="placeholder_camera">The camera preview is added in a later step.</string>
     <string name="placeholder_settings">Settings are added in a later step.</string>
 </resources>

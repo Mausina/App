@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ie.atu.mystuff.data.Item
 import ie.atu.mystuff.data.ItemRepository
+import ie.atu.mystuff.data.deletePhotoFile
 import ie.atu.mystuff.ui.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -80,6 +81,10 @@ class ItemEntryViewModel(
         _formState.value = _formState.value.copy(purchaseDate = value)
     }
 
+    fun updatePhotoPath(value: String?) {
+        _formState.value = _formState.value.copy(photoPath = value)
+    }
+
     fun save() {
         val form = _formState.value
         if (!form.isValid) return
@@ -98,6 +103,11 @@ class ItemEntryViewModel(
                     )
                 )
             } else {
+                // The old photo is not used by anything after the change, so the file goes too
+                if (existing.photoPath != form.photoPath) {
+                    deletePhotoFile(existing.photoPath)
+                }
+
                 // A new price starts the depreciation again, otherwise the calculated value stays
                 val keepValue = existing.price == form.priceValue
                 repository.update(

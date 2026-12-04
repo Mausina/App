@@ -15,4 +15,7 @@ object Routes {
     fun editItem(itemId: Long) = "editItem/$itemId"
 
     const val ARG_ITEM_ID = "itemId"
+
+    // The camera screen hands the file of the photo back to the form screen
+    const val RESULT_PHOTO_PATH = "photoPath"
 }

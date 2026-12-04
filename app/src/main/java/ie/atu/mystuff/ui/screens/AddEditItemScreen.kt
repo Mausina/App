@@ -4,7 +4,9 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -12,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DisplayMode
@@ -37,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -47,12 +51,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import ie.atu.mystuff.R
 import ie.atu.mystuff.data.itemCategories
 import ie.atu.mystuff.ui.AppViewModelProvider
+import ie.atu.mystuff.ui.ItemPhoto
 import ie.atu.mystuff.ui.formatDate
 import ie.atu.mystuff.ui.items.ItemEntryViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditItemScreen(
+    newPhotoPath: String?,
     onBack: () -> Unit,
     onCameraClick: () -> Unit,
     viewModel: ItemEntryViewModel = viewModel(factory = AppViewModelProvider.Factory)
@@ -60,6 +66,13 @@ fun AddEditItemScreen(
     val form by viewModel.formState.collectAsStateWithLifecycle()
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val titleRes = if (viewModel.isEditing) R.string.title_edit_item else R.string.title_add_item
+
+    // The photo is taken on another screen and comes back as a file path
+    LaunchedEffect(newPhotoPath) {
+        if (newPhotoPath != null) {
+            viewModel.updatePhotoPath(newPhotoPath)
+        }
+    }
 
     // The screen closes itself once the item is written to the database
     LaunchedEffect(isSaved) {
@@ -126,8 +139,30 @@ fun AddEditItemScreen(
                 Text(stringResource(R.string.label_purchase_date, formatDate(form.purchaseDate)))
             }
 
-            OutlinedButton(onClick = onCameraClick, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.action_take_photo))
+            if (form.photoPath == null) {
+                OutlinedButton(onClick = onCameraClick, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.action_take_photo))
+                }
+            } else {
+                ItemPhoto(
+                    photoPath = form.photoPath,
+                    contentDescription = stringResource(R.string.label_photo),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp)
+                        .clip(MaterialTheme.shapes.medium)
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = onCameraClick, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.action_retake_photo))
+                    }
+                    OutlinedButton(
+                        onClick = { viewModel.updatePhotoPath(null) },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(stringResource(R.string.action_remove_photo))
+                    }
+                }
             }
 
             Button(

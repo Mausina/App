@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ie.atu.mystuff.data.Item
 import ie.atu.mystuff.data.ItemRepository
+import ie.atu.mystuff.data.deletePhotoFile
 import ie.atu.mystuff.ui.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -41,6 +42,7 @@ class ItemDetailViewModel(
         val item = uiState.value.item ?: return
         viewModelScope.launch {
             repository.delete(item)
+            deletePhotoFile(item.photoPath)
             _isDeleted.value = true
         }
     }

@@ -15,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -102,8 +104,9 @@ fun MyStuffApp(navController: NavHostController = rememberNavController()) {
                     onEditClick = { navController.navigate(Routes.editItem(itemId)) }
                 )
             }
-            composable(Routes.ADD_ITEM) {
+            composable(Routes.ADD_ITEM) { entry ->
                 AddEditItemScreen(
+                    newPhotoPath = entry.photoFromCamera(),
                     onBack = { navController.popBackStack() },
                     onCameraClick = { navController.navigate(Routes.CAMERA) }
                 )
@@ -111,17 +114,35 @@ fun MyStuffApp(navController: NavHostController = rememberNavController()) {
             composable(
                 route = Routes.EDIT_ITEM,
                 arguments = listOf(navArgument(Routes.ARG_ITEM_ID) { type = NavType.LongType })
-            ) {
+            ) { entry ->
                 AddEditItemScreen(
+                    newPhotoPath = entry.photoFromCamera(),
                     onBack = { navController.popBackStack() },
                     onCameraClick = { navController.navigate(Routes.CAMERA) }
                 )
             }
             composable(Routes.CAMERA) {
-                CameraScreen(onBack = { navController.popBackStack() })
+                CameraScreen(
+                    onBack = { navController.popBackStack() },
+                    onPhotoTaken = { path ->
+                        navController.previousBackStackEntry
+                            ?.savedStateHandle
+                            ?.set(Routes.RESULT_PHOTO_PATH, path)
+                        navController.popBackStack()
+                    }
+                )
             }
         }
     }
+}
+
+// The camera screen leaves the path of the new photo in the entry of the form screen
+@Composable
+private fun NavBackStackEntry.photoFromCamera(): String? {
+    val path by savedStateHandle
+        .getStateFlow<String?>(Routes.RESULT_PHOTO_PATH, null)
+        .collectAsStateWithLifecycle()
+    return path
 }
 
 // Switches tabs without stacking copies of the screens
