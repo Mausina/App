@@ -47,6 +47,12 @@
     <string name="camera_start_failed">The camera could not be started on this device.</string>
     <string name="camera_photo_failed">The photo could not be saved.</string>
 
+    <!-- Camera sensors -->
+    <string name="camera_hint_dark">It is dark here, turn the flash on so the photo stays clear.</string>
+    <string name="camera_hint_steady">Hold the phone steady, the photo can come out blurred.</string>
+    <string name="camera_sensor_values">Light %1$.0f lx, movement %2$.1f</string>
+    <string name="camera_sensor_no_light">This phone has no light sensor, movement %1$.1f</string>
+
     <!-- Item details -->
     <string name="label_paid">Price paid</string>
     <string name="label_current_value">Current value</string>

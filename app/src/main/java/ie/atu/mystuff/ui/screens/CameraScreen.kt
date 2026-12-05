@@ -48,6 +48,12 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import ie.atu.mystuff.R
 import ie.atu.mystuff.data.createPhotoFile
+import ie.atu.mystuff.ui.rememberLightLevel
+import ie.atu.mystuff.ui.rememberMovementLevel
+
+// Below this brightness a room counts as dark, above this value the phone is not held still
+private const val DARK_LIGHT_LEVEL = 15f
+private const val STEADY_MOVEMENT_LIMIT = 1.5f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,6 +121,11 @@ private fun CameraPreview(onPhotoTaken: (String) -> Unit) {
     var isCapturing by remember { mutableStateOf(false) }
     var messageRes by remember { mutableStateOf<Int?>(null) }
 
+    val lightLevel = rememberLightLevel()
+    val movement = rememberMovementLevel()
+    val isDark = lightLevel != null && lightLevel < DARK_LIGHT_LEVEL
+    val isMoving = movement > STEADY_MOVEMENT_LIMIT
+
     LaunchedEffect(isFlashOn) {
         imageCapture.flashMode =
             if (isFlashOn) ImageCapture.FLASH_MODE_ON else ImageCapture.FLASH_MODE_OFF
@@ -163,6 +174,30 @@ private fun CameraPreview(onPhotoTaken: (String) -> Unit) {
                 }
             }
 
+            if (isDark && !isFlashOn) {
+                SensorHint(stringResource(R.string.camera_hint_dark))
+            }
+
+            if (isMoving) {
+                SensorHint(stringResource(R.string.camera_hint_steady))
+            }
+
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = MaterialTheme.shapes.small
+            ) {
+                Text(
+                    text = if (lightLevel != null) {
+                        stringResource(R.string.camera_sensor_values, lightLevel, movement)
+                    } else {
+                        stringResource(R.string.camera_sensor_no_light, movement)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+
             FilledTonalButton(onClick = { isFlashOn = !isFlashOn }) {
                 val labelRes =
                     if (isFlashOn) R.string.action_flash_off else R.string.action_flash_on
@@ -192,6 +227,21 @@ private fun CameraPreview(onPhotoTaken: (String) -> Unit) {
                 Text(stringResource(R.string.action_capture))
             }
         }
+    }
+}
+
+@Composable
+private fun SensorHint(text: String) {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = MaterialTheme.shapes.medium
+    ) {
+        Text(
+            text = text,
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(12.dp)
+        )
     }
 }
 
