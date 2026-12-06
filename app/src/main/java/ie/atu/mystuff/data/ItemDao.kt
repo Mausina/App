@@ -28,6 +28,12 @@ interface ItemDao {
     @Query("SELECT SUM(currentValue) FROM items")
     fun getTotalValue(): Flow<Double?>
 
+    @Query("SELECT SUM(price) FROM items")
+    fun getTotalPaid(): Flow<Double?>
+
+    @Query("SELECT COUNT(*) FROM items")
+    fun getItemCount(): Flow<Int>
+
     @Query("SELECT category, SUM(currentValue) AS total FROM items GROUP BY category ORDER BY total DESC")
     fun getCategoryTotals(): Flow<List<CategoryTotal>>
 

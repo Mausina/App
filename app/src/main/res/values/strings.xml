@@ -64,7 +64,20 @@
     <!-- Items list -->
     <string name="items_empty">No items yet. Tap the plus button to add the first thing you own.</string>
 
-    <!-- Temporary texts, replaced when the screens get their real content -->
+    <!-- Portfolio -->
     <string name="portfolio_total">Total value of my things</string>
+    <string name="portfolio_paid">Price paid for everything</string>
+    <string name="portfolio_change_down">Lost since buying</string>
+    <string name="portfolio_change_up">Gained since buying</string>
+    <string name="portfolio_change_none">The value has not changed yet</string>
+    <string name="portfolio_by_category">Value by category</string>
+    <string name="portfolio_percent">%1$d%% of the portfolio</string>
+    <string name="portfolio_empty">Add your first thing and the portfolio will show what it is all worth.</string>
+    <plurals name="portfolio_item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <!-- Temporary texts, replaced when the screens get their real content -->
     <string name="placeholder_settings">Settings are added in a later step.</string>
 </resources>

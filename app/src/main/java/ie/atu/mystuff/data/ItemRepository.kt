@@ -11,6 +11,10 @@ class ItemRepository(private val itemDao: ItemDao) {
 
     fun getTotalValue(): Flow<Double?> = itemDao.getTotalValue()
 
+    fun getTotalPaid(): Flow<Double?> = itemDao.getTotalPaid()
+
+    fun getItemCount(): Flow<Int> = itemDao.getItemCount()
+
     fun getCategoryTotals(): Flow<List<CategoryTotal>> = itemDao.getCategoryTotals()
 
     suspend fun insert(item: Item): Long = itemDao.insert(item)
