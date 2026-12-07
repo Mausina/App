@@ -78,6 +78,13 @@
         <item quantity="other">%d items</item>
     </plurals>
 
-    <!-- Temporary texts, replaced when the screens get their real content -->
-    <string name="placeholder_settings">Settings are added in a later step.</string>
+    <!-- Settings -->
+    <string name="settings_drop_title">How fast my things lose value</string>
+    <string name="settings_drop_message">A thing loses this part of its price every year. The value never falls under a tenth of the price.</string>
+    <string name="settings_drop_value">%1$d%% a year</string>
+    <string name="settings_weekly_title">Weekly update</string>
+    <string name="settings_weekly_message">MyStuff counts the value of every thing again once a week, also when the app is closed.</string>
+    <string name="settings_last_update">Last counted on %1$s</string>
+    <string name="settings_never_updated">The value has not been counted yet.</string>
+    <string name="action_recalculate">Count the value now</string>
 </resources>

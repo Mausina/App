@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ie.atu.mystuff.data.Item
 import ie.atu.mystuff.data.ItemRepository
+import ie.atu.mystuff.data.SettingsStore
+import ie.atu.mystuff.data.currentValueOf
 import ie.atu.mystuff.data.deletePhotoFile
 import ie.atu.mystuff.ui.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +33,8 @@ data class ItemFormState(
 
 class ItemEntryViewModel(
     savedStateHandle: SavedStateHandle,
-    private val repository: ItemRepository
+    private val repository: ItemRepository,
+    private val settings: SettingsStore
 ) : ViewModel() {
 
     // The edit route carries an id, the add route does not
@@ -99,7 +102,7 @@ class ItemEntryViewModel(
                         price = form.priceValue,
                         purchaseDate = form.purchaseDate,
                         photoPath = form.photoPath,
-                        currentValue = form.priceValue
+                        currentValue = valueNow(form.priceValue, form.purchaseDate)
                     )
                 )
             } else {
@@ -108,8 +111,9 @@ class ItemEntryViewModel(
                     deletePhotoFile(existing.photoPath)
                 }
 
-                // A new price starts the depreciation again, otherwise the calculated value stays
-                val keepValue = existing.price == form.priceValue
+                // The value is counted again only when the price or the date of the item changed
+                val keepValue = existing.price == form.priceValue &&
+                    existing.purchaseDate == form.purchaseDate
                 repository.update(
                     existing.copy(
                         name = form.name.trim(),
@@ -117,11 +121,23 @@ class ItemEntryViewModel(
                         price = form.priceValue,
                         purchaseDate = form.purchaseDate,
                         photoPath = form.photoPath,
-                        currentValue = if (keepValue) existing.currentValue else form.priceValue
+                        currentValue = if (keepValue) {
+                            existing.currentValue
+                        } else {
+                            valueNow(form.priceValue, form.purchaseDate)
+                        }
                     )
                 )
             }
             _isSaved.value = true
         }
     }
+
+    // A thing bought years ago is worth less from the moment it is written down
+    private fun valueNow(price: Double, purchaseDate: Long): Double = currentValueOf(
+        price = price,
+        purchaseDate = purchaseDate,
+        now = System.currentTimeMillis(),
+        yearlyDropPercent = settings.yearlyDropPercent.value
+    )
 }

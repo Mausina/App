@@ -10,6 +10,7 @@ import ie.atu.mystuff.ui.items.ItemDetailViewModel
 import ie.atu.mystuff.ui.items.ItemEntryViewModel
 import ie.atu.mystuff.ui.items.ItemsViewModel
 import ie.atu.mystuff.ui.portfolio.PortfolioViewModel
+import ie.atu.mystuff.ui.settings.SettingsViewModel
 
 // Builds every view model of the app and hands it the repository
 object AppViewModelProvider {
@@ -19,13 +20,20 @@ object AppViewModelProvider {
             ItemsViewModel(myStuffApplication().repository)
         }
         initializer {
-            ItemEntryViewModel(createSavedStateHandle(), myStuffApplication().repository)
+            ItemEntryViewModel(
+                createSavedStateHandle(),
+                myStuffApplication().repository,
+                myStuffApplication().settings
+            )
         }
         initializer {
             ItemDetailViewModel(createSavedStateHandle(), myStuffApplication().repository)
         }
         initializer {
             PortfolioViewModel(myStuffApplication().repository)
+        }
+        initializer {
+            SettingsViewModel(myStuffApplication())
         }
     }
 }
