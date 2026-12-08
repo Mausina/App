@@ -41,7 +41,6 @@ import ie.atu.mystuff.ui.formatDate
 import ie.atu.mystuff.ui.formatMoney
 import ie.atu.mystuff.ui.items.ItemsViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ItemsListScreen(
     contentPadding: PaddingValues,
@@ -51,6 +50,25 @@ fun ItemsListScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    ItemsListContent(
+        items = uiState.items,
+        isLoading = uiState.isLoading,
+        contentPadding = contentPadding,
+        onItemClick = onItemClick,
+        onAddClick = onAddClick
+    )
+}
+
+// The drawing part knows nothing about the database, so a test can give it any list
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ItemsListContent(
+    items: List<Item>,
+    isLoading: Boolean,
+    contentPadding: PaddingValues,
+    onItemClick: (Long) -> Unit,
+    onAddClick: () -> Unit
+) {
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -67,8 +85,8 @@ fun ItemsListScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            if (uiState.items.isEmpty()) {
-                if (!uiState.isLoading) {
+            if (items.isEmpty()) {
+                if (!isLoading) {
                     Text(
                         text = stringResource(R.string.items_empty),
                         style = MaterialTheme.typography.bodyLarge,
@@ -85,7 +103,7 @@ fun ItemsListScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(items = uiState.items, key = { item -> item.id }) { item ->
+                    items(items = items, key = { item -> item.id }) { item ->
                         ItemCard(item = item, onClick = { onItemClick(item.id) })
                     }
                 }
